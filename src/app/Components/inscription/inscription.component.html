@@ -1,0 +1,171 @@
+<div class="container d-flex justify-content-center align-items-center min-vh-100 py-4">
+  <div class="card shadow-lg border-0" style="width: 100%; max-width: 500px;">
+    <div class="card-body p-4 p-md-5">
+      
+      <!-- En-tête -->
+      <div class="d-flex align-items-center mb-4">
+        <button class="btn btn-outline-secondary btn-sm me-3" 
+                (click)="retourConnexion()"
+                [disabled]="isLoading">
+          <i class="bi bi-arrow-left"></i> Retour
+        </button>
+        <h3 class="fw-bold mb-0 flex-grow-1 text-center text-primary">
+          <i class="bi bi-person-plus me-2"></i>
+          Créer un compte
+        </h3>
+      </div>
+
+    
+
+      <p class="text-muted text-center mb-4">
+        Inscrivez-vous pour gérer vos serres intelligentes
+      </p>
+
+      <!-- Formulaire -->
+      <form [formGroup]="inscriptionForm" (ngSubmit)="soumettreInscription()">
+        
+        <!-- Nom et Prénom -->
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label fw-semibold">Nom *</label>
+            <input type="text" formControlName="nom" 
+                   class="form-control" 
+                   [ngClass]="{'is-invalid': f['nom'].invalid && f['nom'].touched}"
+                   placeholder="Votre nom">
+            <div class="invalid-feedback">
+              {{ getErrorMessage('nom') }}
+            </div>
+          </div>
+          
+          <div class="col-md-6 mb-3">
+            <label class="form-label fw-semibold">Prénom *</label>
+            <input type="text" formControlName="prenom" 
+                   class="form-control" 
+                   [ngClass]="{'is-invalid': f['prenom'].invalid && f['prenom'].touched}"
+                   placeholder="Votre prénom">
+            <div class="invalid-feedback">
+              {{ getErrorMessage('prenom') }}
+            </div>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Email *</label>
+          <input type="email" formControlName="email" 
+                 class="form-control" 
+                 [ngClass]="{'is-invalid': f['email'].invalid && f['email'].touched}"
+                 placeholder="exemple@email.com">
+          <div class="invalid-feedback">
+            {{ getErrorMessage('email') }}
+          </div>
+        </div>
+
+        <!-- Mot de passe -->
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Mot de passe *</label>
+          <div class="input-group">
+            <input [type]="showPassword ? 'text' : 'password'" 
+                   formControlName="motDePasse" 
+                   class="form-control" 
+                   [ngClass]="{'is-invalid': f['motDePasse'].invalid && f['motDePasse'].touched}"
+                   placeholder="Minimum 6 caractères">
+            <button class="btn btn-outline-secondary" type="button"
+                    (click)="togglePasswordVisibility('password')">
+              <i class="bi" [ngClass]="showPassword ? 'bi-eye-slash' : 'bi-eye'"></i>
+            </button>
+          </div>
+          <div class="invalid-feedback">
+            {{ getErrorMessage('motDePasse') }}
+          </div>
+        </div>
+
+        <!-- Confirmation mot de passe -->
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Confirmer le mot de passe *</label>
+          <div class="input-group">
+            <input [type]="showConfirmPassword ? 'text' : 'password'" 
+                   formControlName="confirmerMotDePasse" 
+                   class="form-control" 
+                   [ngClass]="{'is-invalid': (f['confirmerMotDePasse'].invalid || inscriptionForm.hasError('mismatch')) && f['confirmerMotDePasse'].touched}"
+                   placeholder="Répétez votre mot de passe">
+            <button class="btn btn-outline-secondary" type="button"
+                    (click)="togglePasswordVisibility('confirm')">
+              <i class="bi" [ngClass]="showConfirmPassword ? 'bi-eye-slash' : 'bi-eye'"></i>
+            </button>
+          </div>
+          <div class="invalid-feedback">
+            {{ getErrorMessage('confirmerMotDePasse') }}
+          </div>
+        </div>
+
+        <!-- Téléphone -->
+        <div class="mb-4">
+          <label class="form-label fw-semibold">Téléphone</label>
+          <input type="tel" formControlName="telephone" 
+                 class="form-control" 
+                 placeholder="Optionnel">
+        </div>
+
+        <!-- Message -->
+        <div *ngIf="message" class="alert mb-3" 
+             [ngClass]="{
+               'alert-success': message.includes('✅') || message.includes('réussie'),
+               'alert-danger': message.includes('❌'),
+               'alert-info': message.includes('⏳')
+             }">
+          <i class="bi me-2" 
+             [ngClass]="{
+               'bi-check-circle-fill': message.includes('✅') || message.includes('réussie'),
+               'bi-x-circle-fill': message.includes('❌'),
+               'bi-info-circle-fill': message.includes('⏳')
+             }"></i>
+          {{ message }}
+        </div>
+
+        <!-- Boutons -->
+        <div class="d-grid gap-2 mt-4">
+          <button type="submit" class="btn btn-primary btn-lg"
+                  [disabled]="inscriptionForm.invalid || isLoading">
+            <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2"></span>
+            <i *ngIf="!isLoading" class="bi bi-person-plus me-2"></i>
+            {{ isLoading ? 'Inscription...' : 'S\'inscrire' }}
+          </button>
+          
+          <button type="button" class="btn btn-outline-secondary"
+                  (click)="reinitialiserFormulaire()"
+                  [disabled]="isLoading">
+            <i class="bi bi-arrow-clockwise me-2"></i>
+            Réinitialiser
+          </button>
+        </div>
+
+      </form>
+
+      <!-- Séparateur -->
+      <div class="text-center my-4">
+        <hr class="my-3">
+        <span class="text-muted">Vous avez déjà un compte ?</span>
+      </div>
+
+      <!-- Connexion -->
+      <div class="text-center">
+        <button (click)="retourConnexion()" class="btn btn-success" 
+                [disabled]="isLoading">
+          <i class="bi bi-box-arrow-in-right me-2"></i>
+          Se connecter
+        </button>
+      </div>
+
+      <!-- Debug (optionnel) -->
+      <div class="text-center mt-4">
+        <button (click)="afficherUtilisateursSimules()" 
+                class="btn btn-outline-info btn-sm">
+          <i class="bi bi-bug me-1"></i>
+          Voir utilisateurs simulés
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>

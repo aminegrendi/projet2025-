@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style src="src/app/Components/recovery1/recovery1.component.css"></style>
+</head>
+<body>
+    <div class="container d-flex justify-content-center align-items-center vh-100">
+        <div class="formu text-center">
+            <div class="glass-form p-4">
+                <!-- Logo -->
+                <img src="img/logooff.png" class="logo" alt="SmartGreen" />
+                
+                <!-- Titre -->
+                <h3 class="helpme fw-bold mt-3">Mot de passe oublié</h3>
+                
+                <!-- Description -->
+                <p class="description text-muted mb-4">
+                    Entrez l'adresse email associée à votre compte pour réinitialiser votre mot de passe.
+                </p>
+                
+                <!-- Messages d'état -->
+                <div *ngIf="errorMessage" class="alert alert-danger alert-dismissible fade show" role="alert">
+                    {{ errorMessage }}
+                    <button type="button" class="btn-close" (click)="errorMessage = ''"></button>
+                </div>
+                
+                <div *ngIf="successMessage" class="alert alert-success alert-dismissible fade show" role="alert">
+                    {{ successMessage }}
+                    <button type="button" class="btn-close" (click)="successMessage = ''"></button>
+                </div>
+                
+                <!-- Formulaire -->
+                <form [formGroup]="recoveryForm" (ngSubmit)="onSubmit()">
+                    <!-- Champ email -->
+                    <div class="mb-3 mt-3">
+                        <label class="texto">Email:</label>
+                        <input 
+                            type="email" 
+                            formControlName="email"
+                            (input)="onEmailChange($event)"
+                            placeholder="votre@email.com" 
+                            class="form-control mx-auto w-80">
+                        <div *ngIf="recoveryForm.get('email')?.invalid && recoveryForm.get('email')?.touched" 
+                             class="text-danger small">
+                            Email invalide
+                        </div>
+                    </div>
+                    
+                    <!-- Boutons -->
+                    <button 
+                        type="submit" 
+                        class="btn btn-success mt-3"
+                        [disabled]="recoveryForm.invalid || isLoading">
+                        {{ isLoading ? 'Envoi en cours...' : 'Envoyer le lien' }}
+                    </button>
+                    <br>
+                    <button 
+                        type="button" 
+                        class="btn btn-secondary mt-3" 
+                        (click)="backToLogin()">
+                        Retour à la connexion
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

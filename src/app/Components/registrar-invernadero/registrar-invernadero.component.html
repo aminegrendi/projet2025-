@@ -1,0 +1,91 @@
+<div class="container mt-4">
+  <div class="card">
+    <div class="card-header">
+      <h3>Nouvel Invernadero</h3>
+    </div>
+    <div class="card-body">
+      <form (ngSubmit)="save()">
+        <!-- Nombre -->
+        <div class="mb-3">
+          <label for="nombre" class="form-label">Nom *</label>
+          <input 
+            type="text" 
+            class="form-control" 
+            id="nombre" 
+            [(ngModel)]="nombre" 
+            name="nombre"
+            placeholder="Nom de l'invernadero"
+            required
+          >
+          <div class="form-text">Ex: Invernadero Principal</div>
+        </div>
+
+        <!-- Ubicación -->
+        <div class="mb-3">
+          <label for="ubicacion" class="form-label">Emplacement *</label>
+          <input 
+            type="text" 
+            class="form-control" 
+            id="ubicacion" 
+            [(ngModel)]="ubicacion" 
+            name="ubicacion"
+            placeholder="Emplacement"
+            required
+          >
+          <div class="form-text">Ex: Zone Nord, Secteur A</div>
+        </div>
+
+        <!-- Tamaño -->
+        <div class="mb-3">
+          <label for="tamano" class="form-label">Taille (m²)</label>
+          <input 
+            type="text" 
+            class="form-control" 
+            id="tamano" 
+            [(ngModel)]="tamano" 
+            name="tamano"
+            placeholder="Taille en mètres carrés"
+          >
+          <div class="form-text">Ex: 150m², 200m²</div>
+        </div>
+
+        <!-- Cultivo -->
+        <div class="mb-3">
+          <label for="cultivo" class="form-label">Type de culture</label>
+          <input 
+            type="text" 
+            class="form-control" 
+            id="cultivo" 
+            [(ngModel)]="cultivo" 
+            name="cultivo"
+            placeholder="Type de culture"
+          >
+          <div class="form-text">Ex: Tomates, Laitues, Concombres</div>
+        </div>
+
+        <!-- Message utilisateur -->
+        <div *ngIf="msgUser" class="alert" [ngClass]="{
+          'alert-success': msgUser.includes('succès'),
+          'alert-danger': msgUser.includes('Erreur') || msgUser.includes('obligatoires')
+        }">
+          {{ msgUser }}
+        </div>
+
+        <!-- Boutons -->
+        <div class="d-flex justify-content-between">
+          <button type="button" class="btn btn-secondary" (click)="cancel()" [disabled]="isLoading">
+            Annuler
+          </button>
+          <button 
+            type="submit" 
+            class="btn btn-primary" 
+            [disabled]="isLoading || !nombre || !ubicacion"
+          >
+            <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2"></span>
+            {{ isLoading ? 'Création...' : 'Créer Invernadero' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

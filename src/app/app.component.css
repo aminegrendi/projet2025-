@@ -1,0 +1,6 @@
+/* Style minimal pour l'application */
+:host {
+  display: block;
+  min-height: 100vh;
+  background-color: #f5f5f5;
+}

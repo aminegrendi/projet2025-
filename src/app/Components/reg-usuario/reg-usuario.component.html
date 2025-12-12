@@ -1,0 +1,46 @@
+<!-- Formulaire d'Enregistrement d'Utilisateur -->
+<div class="container">
+  <div class="title-container text-center" style="padding-bottom: 1px;">
+    <h3 class="title-custom">Enregistrer un Utilisateur</h3>
+  </div>
+  <div class="container-custom d-flex justify-content-center align-items-center">
+    <div class="form-container text-center">
+      <h3 class="title-form">Utilisateurs</h3>
+      <img class="imagen" src="Icons/Usuario.png" alt="Image de compte utilisateur">
+
+      <div class="glass-form">
+        <!-- Type d'utilisateur -->
+        <label class="label-custom">Type:</label>
+        <select id="tipo-usuario" class="input-custom mx-auto">
+          <option value="">Sélectionnez un type</option>
+          <option value="admin">Administrateur</option>
+          <option value="user">Utilisateur</option>
+        </select>
+
+        <!-- Nom -->
+        <label class="label-custom">Nom:</label>
+        <input type="text" id="nombre-usuario" placeholder="Nom complet" class="input-custom mx-auto">
+
+        <!-- Téléphone -->
+        <label class="label-custom">Téléphone:</label>
+        <input type="text" id="celular-usuario" placeholder="Numéro de téléphone" class="input-custom mx-auto">
+
+        <!-- Email -->
+        <label class="label-custom">Email:</label>
+        <input type="email" id="correo-usuario" placeholder="Adresse email" class="input-custom mx-auto">
+
+        <!-- Mot de passe -->
+        <label class="label-custom">Mot de passe:</label>
+        <input type="password" id="contrasena-usuario" placeholder="Mot de passe" class="input-custom mx-auto">
+
+        <!-- Confirmation mot de passe -->
+        <label class="label-custom">Confirmer le mot de passe:</label>
+        <input type="password" id="confirmar-usuario" placeholder="Confirmer le mot de passe" class="input-custom mx-auto">
+      </div>
+
+      <!-- Boutons -->
+      <button class="btn-register mt-3" (click)="registerUser()">Enregistrer</button>
+      <button class="btn-cancel mt-4" (click)="Back()">Annuler</button>
+    </div>
+  </div>
+</div>

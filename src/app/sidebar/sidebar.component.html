@@ -1,0 +1,83 @@
+<!-- VOTRE SIDEBAR EXISTANT - MODIFIEZ LES LIENS -->
+
+<nav class="sidebar bg-dark text-white" style="min-width: 250px;">
+  <div class="sidebar-header p-3">
+    <h4 class="text-center">
+      <i class="bi bi-house-check"></i> SmartGreen
+    </h4>
+  </div>
+  
+  <ul class="nav flex-column p-3">
+    <!-- Tableau de bord -->
+    <li class="nav-item mb-2">
+      <a class="nav-link text-white d-flex align-items-center" 
+         style="cursor: pointer;"
+         (click)="goToDashboard()">
+        <i class="bi bi-speedometer2 me-2"></i>
+        Tableau de bord
+      </a>
+    </li>
+    
+    <!-- Menu des serres -->
+    <li class="nav-item mb-2">
+      <a class="nav-link text-white d-flex align-items-center" 
+         style="cursor: pointer;"
+         (click)="goToDashboard()">
+        <i class="bi bi-menu-button-wide me-2"></i>
+        Menu des serres
+      </a>
+      <!-- Sous-menu -->
+      <ul class="nav flex-column ps-4 mt-1">
+        <li class="nav-item">
+          <a class="nav-link text-white-50 d-flex align-items-center" 
+             style="cursor: pointer;"
+             (click)="goToAddSerre()">
+            <i class="bi bi-plus-circle me-2"></i>
+            Ajouter une serre
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-white-50 d-flex align-items-center" 
+             style="cursor: pointer;"
+             (click)="goToStatistics()">
+            <i class="bi bi-bar-chart me-2"></i>
+            Statistiques
+          </a>
+        </li>
+      </ul>
+    </li>
+    
+    <!-- Gestion des utilisateurs -->
+    <li class="nav-item mb-2">
+      <a class="nav-link text-white d-flex align-items-center" 
+         style="cursor: pointer;"
+         (click)="goToUserManagement()">
+        <i class="bi bi-people me-2"></i>
+        Gestion des utilisateurs
+      </a>
+    </li>
+    
+    <!-- Séparateur -->
+    <li class="my-3 border-top border-secondary"></li>
+    
+    <!-- Profil -->
+    <li class="nav-item mb-2">
+      <a class="nav-link text-white d-flex align-items-center" 
+         style="cursor: pointer;"
+         (click)="goToProfile()">
+        <i class="bi bi-person-circle me-2"></i>
+        Mon profil
+      </a>
+    </li>
+    
+    <!-- Déconnexion -->
+    <li class="nav-item">
+      <a class="nav-link text-danger d-flex align-items-center" 
+         style="cursor: pointer;"
+         (click)="logout()">
+        <i class="bi bi-box-arrow-right me-2"></i>
+        Déconnexion
+      </a>
+    </li>
+  </ul>
+</nav>

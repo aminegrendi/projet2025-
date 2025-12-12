@@ -1,0 +1,61 @@
+<div class="login-container">
+  <h1>Connexion</h1>
+  
+  <p class="welcome-message">Bon retour ! Connectez-vous à votre compte pour continuer</p>
+  
+  <form (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="email">E-mail :</label>
+      <input 
+        type="email" 
+        id="email" 
+        [(ngModel)]="email"
+        name="email"
+        required
+        placeholder="aminegrendi39@gmail.com"
+        [disabled]="loading"
+      >
+    </div>
+    
+    <div class="form-group">
+      <label for="password">Mot de passe :</label>
+      <input 
+        type="password" 
+        id="password" 
+        [(ngModel)]="password"
+        name="password"
+        required
+        placeholder="Entrez votre mot de passe"
+        [disabled]="loading"
+      >
+    </div>
+    
+    <button 
+      type="submit" 
+      class="submit-btn"
+      [disabled]="loading"
+    >
+      <span *ngIf="!loading">Connexion</span>
+      <span *ngIf="loading">
+        <span class="spinner"></span> Connexion en cours...
+      </span>
+    </button>
+    
+    <div *ngIf="errorMessage" class="alert error">
+      ❌ {{ errorMessage }}
+    </div>
+    
+    <div *ngIf="successMessage" class="alert success">
+      ✅ {{ successMessage }}
+    </div>
+    
+    <div class="forgot-password">
+      <a href="#" (click)="forgotPassword($event)">Mot de passe oublié ?</a>
+    </div>
+    
+    <div class="signup-link">
+      Vous n'avez pas de compte ? 
+      <a href="#" (click)="goToSignup($event)">Inscrivez-vous</a>
+    </div>
+  </form>
+</div>

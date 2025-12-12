@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style src="src/app/Components/recovery2/recovery2.component.css"></style>
+</head>
+<body>
+    <div class="container d-flex justify-content-center align-items-center vh-100">
+        <div class="formu text-center">
+            <div class="glass-form p-4">
+                <!-- Logo -->
+                <img src="img/logooff.png" class="logo" alt="SmartGreen" />
+                
+                <!-- Titre -->
+                <h3 class="helpme fw-bold mt-3">Réinitialisation du mot de passe</h3>
+                
+                <!-- Description -->
+                <label class="description text-muted">
+                    Veuillez saisir un nouveau mot de passe sécurisé et facile à retenir.
+                </label>
+                <br><br>
+                
+                <!-- Messages d'état -->
+                <div *ngIf="errorMessage" class="alert alert-danger alert-dismissible fade show" role="alert">
+                    {{ errorMessage }}
+                    <button type="button" class="btn-close" (click)="errorMessage = ''"></button>
+                </div>
+                
+                <div *ngIf="successMessage" class="alert alert-success alert-dismissible fade show" role="alert">
+                    {{ successMessage }}
+                    <button type="button" class="btn-close" (click)="successMessage = ''"></button>
+                </div>
+                
+                <!-- Formulaire -->
+                <form [formGroup]="passwordForm" (ngSubmit)="onSubmit()">
+                    <!-- Nouveau mot de passe -->
+                    <div class="mb-3 mt-3">
+                        <label class="texto">Nouveau mot de passe:</label>
+                        <input 
+                            type="password" 
+                            formControlName="newPassword"
+                            placeholder="Nouveau mot de passe" 
+                            class="form-control mx-auto w-80">
+                        <div *ngIf="passwordForm.get('newPassword')?.invalid && passwordForm.get('newPassword')?.touched" 
+                             class="text-danger small">
+                            Minimum 6 caractères
+                        </div>
+                    </div>
+                    
+                    <!-- Confirmation -->
+                    <div class="mb-3 mt-3">
+                        <label class="texto">Confirmer le mot de passe:</label>
+                        <input 
+                            type="password" 
+                            formControlName="confirmPassword"
+                            placeholder="Confirmer le mot de passe" 
+                            class="form-control mx-auto w-80">
+                        <div *ngIf="passwordForm.get('confirmPassword')?.errors?.['mismatch']" 
+                             class="text-danger small">
+                            Les mots de passe ne correspondent pas
+                        </div>
+                    </div>
+                    
+                    <!-- Bouton -->
+                    <button 
+                        type="submit" 
+                        class="btn mt-3"
+                        [disabled]="passwordForm.invalid || isLoading">
+                        {{ isLoading ? 'Traitement...' : 'Confirmer' }}
+                    </button>
+                    <br>
+                    
+                    <!-- Lien de retour -->
+                    <div class="mt-3">
+                        <button type="button" class="btn btn-link" (click)="backToLogin()">
+                            ← Retour à la connexion
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

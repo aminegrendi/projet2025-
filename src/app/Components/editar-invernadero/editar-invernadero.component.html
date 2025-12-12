@@ -1,0 +1,256 @@
+<div class="container mt-4">
+  <div class="card shadow-lg">
+    <div class="card-header bg-primary text-white">
+      <h3 class="mb-0 d-flex align-items-center">
+        <i class="bi bi-pencil-square me-3"></i>
+        {{ isEditMode ? 'Modifier la serre' : 'Nouvelle serre' }}
+      </h3>
+      <small class="opacity-75">
+        {{ isEditMode ? 'Edition des informations de la serre' : 'Creation d\'une nouvelle serre' }}
+      </small>
+    </div>
+    
+    <div class="card-body">
+      <!-- Messages d'etat -->
+      <div *ngIf="loading" class="alert alert-info">
+        <div class="d-flex align-items-center">
+          <div class="spinner-border spinner-border-sm me-3" role="status">
+            <span class="visually-hidden">Chargement...</span>
+          </div>
+          <span>Chargement des donnees...</span>
+        </div>
+      </div>
+      
+      <div *ngIf="errorMessage" class="alert alert-danger">
+        <i class="bi bi-exclamation-triangle me-2"></i>
+        {{ errorMessage }}
+      </div>
+      
+      <div *ngIf="successMessage" class="alert alert-success">
+        <i class="bi bi-check-circle me-2"></i>
+        {{ successMessage }}
+      </div>
+      
+      <!-- Formulaire -->
+      <form *ngIf="!loading" (ngSubmit)="saveChanges()" #invernaderoForm="ngForm">
+        <div class="row">
+          <!-- Nom de la serre -->
+          <div class="col-md-6 mb-3">
+            <label for="nombre" class="form-label">
+              <i class="bi bi-tag me-1"></i> Nom de la serre *
+            </label>
+            <input type="text" 
+                   class="form-control" 
+                   id="nombre" 
+                   [(ngModel)]="invernadero.nombre" 
+                   name="nombre"
+                   required
+                   minlength="3"
+                   maxlength="50"
+                   #nombre="ngModel"
+                   [class.is-invalid]="nombre.invalid && nombre.touched">
+            <div *ngIf="nombre.invalid && nombre.touched" class="invalid-feedback">
+              <span *ngIf="nombre.errors?.['required']">Le nom est obligatoire</span>
+              <span *ngIf="nombre.errors?.['minlength']">Minimum 3 caracteres</span>
+              <span *ngIf="nombre.errors?.['maxlength']">Maximum 50 caracteres</span>
+            </div>
+            <small class="form-text text-muted">Donnez un nom significatif a votre serre</small>
+          </div>
+          
+          <!-- Localisation -->
+          <div class="col-md-6 mb-3">
+            <label for="ubicacion" class="form-label">
+              <i class="bi bi-geo-alt me-1"></i> Localisation *
+            </label>
+            <input type="text" 
+                   class="form-control" 
+                   id="ubicacion" 
+                   [(ngModel)]="invernadero.ubicacion" 
+                   name="ubicacion"
+                   required
+                   minlength="5"
+                   maxlength="100"
+                   #ubicacion="ngModel"
+                   [class.is-invalid]="ubicacion.invalid && ubicacion.touched">
+            <div *ngIf="ubicacion.invalid && ubicacion.touched" class="invalid-feedback">
+              <span *ngIf="ubicacion.errors?.['required']">La localisation est obligatoire</span>
+              <span *ngIf="ubicacion.errors?.['minlength']">Minimum 5 caracteres</span>
+              <span *ngIf="ubicacion.errors?.['maxlength']">Maximum 100 caracteres</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="row">
+          <!-- Taille -->
+          <div class="col-md-4 mb-3">
+            <label for="tamano" class="form-label">
+              <i class="bi bi-arrows-fullscreen me-1"></i> Taille (m²) *
+            </label>
+            <div class="input-group">
+              <input type="number" 
+                     class="form-control" 
+                     id="tamano" 
+                     [(ngModel)]="invernadero.tamano" 
+                     name="tamano"
+                     required
+                     min="1"
+                     max="10000"
+                     step="0.01"
+                     #tamano="ngModel"
+                     [class.is-invalid]="tamano.invalid && tamano.touched">
+              <span class="input-group-text">m²</span>
+              <div *ngIf="tamano.invalid && tamano.touched" class="invalid-feedback">
+                <span *ngIf="tamano.errors?.['required']">La taille est obligatoire</span>
+                <span *ngIf="tamano.errors?.['min']">Minimum 1 m²</span>
+                <span *ngIf="tamano.errors?.['max']">Maximum 10,000 m²</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Type de serre -->
+          <div class="col-md-4 mb-3">
+            <label for="tipo" class="form-label">
+              <i class="bi bi-grid-3x3 me-1"></i> Type de serre
+            </label>
+            <select class="form-select" 
+                    id="tipo" 
+                    [(ngModel)]="invernadero.tipo" 
+                    name="tipo">
+              <option value="">Selectionner...</option>
+              <option value="tunnel">Tunnel</option>
+              <option value="chapelle">Chapelle</option>
+              <option value="verre">Verre</option>
+              <option value="polycarbonate">Polycarbonate</option>
+              <option value="autre">Autre</option>
+            </select>
+          </div>
+          
+          <!-- Etat -->
+          <div class="col-md-4 mb-3">
+            <label for="estado" class="form-label">
+              <i class="bi bi-check-circle me-1"></i> Etat
+            </label>
+            <select class="form-select" 
+                    id="estado" 
+                    [(ngModel)]="invernadero.estado" 
+                    name="estado">
+              <option value="activo">Actif</option>
+              <option value="mantenimiento">Maintenance</option>
+              <option value="inactivo">Inactif</option>
+            </select>
+          </div>
+        </div>
+        
+        <!-- Description -->
+        <div class="mb-3">
+          <label for="descripcion" class="form-label">
+            <i class="bi bi-card-text me-1"></i> Description
+          </label>
+          <textarea class="form-control" 
+                    id="descripcion" 
+                    [(ngModel)]="invernadero.descripcion" 
+                    name="descripcion"
+                    rows="4"
+                    maxlength="500"
+                    placeholder="Decrivez votre serre, les cultures, equipements..."
+                    #descripcion="ngModel"></textarea>
+          <div class="d-flex justify-content-between mt-1">
+            <small class="form-text text-muted">
+              Information complementaire sur la serre
+            </small>
+            <small class="text-muted">
+              {{ descripcion.value?.length || 0 }}/500 caracteres
+            </small>
+          </div>
+        </div>
+        
+        <!-- Capteurs (section optionnelle) -->
+        <div class="card mb-3">
+          <div class="card-header bg-light">
+            <h6 class="mb-0">
+              <i class="bi bi-cpu me-2"></i> Capteurs installes
+            </h6>
+          </div>
+          <div class="card-body">
+            <div class="row">
+              <div class="col-md-3 mb-2" *ngFor="let sensor of sensors">
+                <div class="form-check">
+                  <input class="form-check-input" 
+                         type="checkbox" 
+                         [id]="'sensor_' + sensor.id"
+                         [checked]="isSensorSelected(sensor.id)"
+                         (change)="toggleSensor(sensor.id)">
+                  <label class="form-check-label" [for]="'sensor_' + sensor.id">
+                    <i [class]="sensor.icon"></i> {{ sensor.name }}
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Informations de date -->
+        <div class="row mt-4">
+          <div class="col-md-6">
+            <div *ngIf="isEditMode" class="alert alert-light">
+              <small class="text-muted">
+                <i class="bi bi-calendar me-1"></i> Cree le: {{ invernadero.fechaCreacion | date:'dd/MM/yyyy' }}
+                <span *ngIf="invernadero.fechaActualizacion">
+                  <br><i class="bi bi-clock-history me-1"></i> Derniere modification: {{ invernadero.fechaActualizacion | date:'dd/MM/yyyy HH:mm' }}
+                </span>
+              </small>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Boutons d'action -->
+        <div class="d-flex justify-content-between mt-4 pt-3 border-top">
+          <div>
+            <button type="button" 
+                    class="btn btn-outline-secondary me-2" 
+                    (click)="goBack()">
+              <i class="bi bi-arrow-left me-1"></i> Annuler
+            </button>
+            
+            <button type="button" 
+                    class="btn btn-outline-warning" 
+                    (click)="resetForm()"
+                    [disabled]="loading">
+              <i class="bi bi-arrow-clockwise me-1"></i> Reinitialiser
+            </button>
+          </div>
+          
+          <div>
+            <button type="button" 
+                    class="btn btn-danger me-2" 
+                    *ngIf="isEditMode"
+                    (click)="deleteInvernadero()"
+                    [disabled]="loading">
+              <i class="bi bi-trash me-1"></i> Supprimer
+            </button>
+            
+            <button type="submit" 
+                    class="btn btn-primary" 
+                    [disabled]="invernaderoForm.invalid || loading">
+              <i class="bi bi-save me-1"></i> 
+              {{ loading ? 'Enregistrement...' : (isEditMode ? 'Mettre a jour' : 'Creer') }}
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+    
+    <!-- Pied de carte -->
+    <div class="card-footer text-muted">
+      <div class="d-flex justify-content-between">
+        <small>
+          <i class="bi bi-info-circle me-1"></i> 
+          Les champs marques d'un * sont obligatoires
+        </small>
+        <small>
+          ID: {{ invernadero.id || 'Nouveau' }}
+        </small>
+      </div>
+    </div>
+  </div>
+</div>
